@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>晨光早餐店｜手作現煎・每日新鮮</title>
+  <meta name="description" content="晨光早餐店：手作現煎、每日新鮮。查看招牌菜單、營業時間、地址與聯絡方式。" />
+
+  <!-- Open Graph (分享用，可改) -->
+  <meta property="og:title" content="晨光早餐店｜手作現煎・每日新鮮" />
+  <meta property="og:description" content="手作現煎、每日新鮮。招牌菜單、營業時間、地址與聯絡方式。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/og.jpg" />
+
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --line: rgba(255,255,255,.14);
+      --brand: #ffcc66;
+      --brand2: #7cf7d4;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(255,204,102,.22), transparent 60%),
+                  radial-gradient(900px 700px at 90% 0%, rgba(124,247,212,.18), transparent 55%),
+                  radial-gradient(900px 900px at 70% 110%, rgba(255,255,255,.06), transparent 55%),
+                  var(--bg);
+      overflow-x:hidden;
+    }
+
+    a{ color: inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ width:min(1100px, 92vw); margin:0 auto; }
+
+    /* Top bar */
+    header{
+      position: sticky;
+      top:0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(11,12,16,.78), rgba(11,12,16,.35));
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 200px;
+    }
+    .logo{
+      width:38px; height:38px;
+      border-radius: 12px;
+      background: conic-gradient(from 180deg, var(--brand), var(--brand2));
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:8px;
+      border-radius: 10px;
+      background: rgba(11,12,16,.75);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .brand h1{
+      font-size: 16px; margin:0; letter-spacing:.5px;
+    }
+    .brand p{
+      margin:0; font-size: 12px; color: var(--muted);
+    }
+
+    nav{
+      display:flex; align-items:center; gap:10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .navlink{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+    }
+    .navlink:hover{
+      color: var(--text);
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+    }
+
+    .cta{
+      display:flex; align-items:center; gap:10px;
+      margin-left: 6px;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-size: 13px;
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+      white-space: nowrap;
+    }
+    .btn:hover{ background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22); }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(255,204,102,.28), rgba(124,247,212,.18));
+      border-color: rgba(255,255,255,.18);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 54px 0 28px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroMain{
+      padding: 26px 24px;
+      position:relative;
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius: 99px;
+      background: var(--brand2);
+      box-shadow: 0 0 0 4px rgba(124,247,212,.12);
+    }
+    .heroTitle{
+      margin: 14px 0 10px;
+      font-size: clamp(26px, 3.5vw, 44px);
+      letter-spacing: .8px;
+      line-height: 1.15;
+    }
+    .heroLead{
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 58ch;
+    }
+    .heroActions{
+      display:flex; gap:10px; flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .heroMeta{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mini{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .mini b{ display:block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .mini span{ display:block; font-size: 14px; }
+
+    .heroPhoto{
+      min-height: 280px;
+      position:relative;
+      background:
+        linear-gradient(180deg, rgba(11,12,16,.1), rgba(11,12,16,.8)),
+        url("images/hero.jpg") center/cover no-repeat;
+    }
+    .heroPhoto .overlay{
+      position:absolute; inset:0;
+      display:flex; flex-direction:column; justify-content:flex-end;
+      padding: 18px 18px;
+      gap: 10px;
+    }
+    .quote{
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 16px;
+      padding: 12px 12px;
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Sections */
+    section{ padding: 26px 0; }
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: .6px;
+    }
+    .sectionHead p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .item{
+      padding: 16px 16px;
+    }
+    .itemTop{
+      display:flex; justify-content:space-between; gap: 10px;
+      align-items:flex-start;
+      margin-bottom: 10px;
+    }
+    .item h3{
+      margin:0;
+      font-size: 15px;
+      letter-spacing:.3px;
+    }
+    .price{
+      color: rgba(255,255,255,.9);
+      font-weight: 700;
+      font-size: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 999px;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+    .desc{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .tagRow{ display:flex; flex-wrap:wrap; gap: 6px; margin-top: 10px; }
+    .tag{
+      font-size: 12px;
+      color: rgba(255,255,255,.8);
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+    .tag.hot{ border-color: rgba(255,204,102,.28); background: rgba(255,204,102,.10); }
+    .tag.new{ border-color: rgba(124,247,212,.28); background: rgba(124,247,212,.10); }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+    }
+    .galleryBig{
+      min-height: 280px;
+      background:
+        linear-gradient(180deg, rgba(11,12,16,.0), rgba(11,12,16,.78)),
+        url("images/gallery-1.jpg") center/cover no-repeat;
+    }
+    .gallerySide{
+      display:grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+    .gallerySmall1{
+      background:
+        linear-gradient(180deg, rgba(11,12,16,.0), rgba(11,12,16,.78)),
+        url("images/gallery-2.jpg") center/cover no-repeat;
+      min-height: 133px;
+    }
+    .gallerySmall2{
+      background:
+        linear-gradient(180deg, rgba(11,12,16,.0), rgba(11,12,16,.78)),
+        url("images/gallery-3.jpg") center/cover no-repeat;
+      min-height: 133px;
+    }
+    .galleryCap{
+      position:relative;
+    }
+    .galleryCap .cap{
+      position:absolute; left: 14px; bottom: 12px;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,.9);
+    }
+    .galleryCap .cap small{
+      display:block; color: var(--muted); margin-top: 3px; font-size: 12px;
+    }
+
+    /* Contact */
+    .contactGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .panel{ padding: 18px 18px; }
+    .list{
+      display:grid; gap: 10px;
+      margin-top: 10px;
+    }
+    .row{
+      display:flex; justify-content:space-between; gap: 12px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .row b{ font-size: 12px; color: var(--muted); }
+    .row span{ font-size: 13px; }
+    .row a{ text-decoration: underline; text-underline-offset: 3px; }
+
+    form{
+      display:grid; gap: 10px;
+      margin-top: 10px;
+    }
+    input, textarea{
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline: none;
+    }
+    input::placeholder, textarea::placeholder{ color: rgba(255,255,255,.45); }
+    textarea{ resize: vertical; min-height: 110px; }
+
+    footer{
+      padding: 22px 0 90px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      margin-top: 20px;
+    }
+
+    /* Mobile bottom bar */
+    .mobileBar{
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 30;
+      border-top: 1px solid rgba(255,255,255,.14);
+      background: rgba(11,12,16,.82);
+      backdrop-filter: blur(12px);
+      padding: 10px 10px;
+      display:none;
+    }
+    .mobileBar .wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      width: min(980px, 96vw);
+      margin: 0 auto;
+    }
+    .mobileBar .btn{ padding: 12px 10px; border-radius: 14px; }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .heroMeta{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .grid2{ grid-template-columns: 1fr; }
+      .gallery{ grid-template-columns: 1fr; }
+      .gallerySide{ grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
+      .contactGrid{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+      .cta{ display:none; }
+      .mobileBar{ display:block; }
+      footer{ padding-bottom: 110px; }
+    }
+
+    /* Smooth anchor offset for sticky header */
+    :target{ scroll-margin-top: 78px; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <a class="brand" href="#top" aria-label="回到頂部">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>晨光早餐店</h1>
+            <p>手作現煎・每日新鮮</p>
+          </div>
+        </a>
+
+        <nav aria-label="主要導覽">
+          <a class="navlink" href="#menu">菜單</a>
+          <a class="navlink" href="#about">關於我們</a>
+          <a class="navlink" href="#gallery">店內照片</a>
+          <a class="navlink" href="#contact">營業/聯絡</a>
+
+          <div class="cta" aria-label="快捷操作">
+            <a class="btn" href="tel:+886900000000">📞 立即撥打</a>
+            <a class="btn primary" href="https://maps.google.com/?q=晨光早餐店" target="_blank" rel="noopener">📍 立即導航</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="container">
+        <div class="heroGrid">
+          <div class="card heroMain">
+            <div class="badge"><span class="dot" aria-hidden="true"></span> 早起也值得：現煎蛋餅・熱騰騰出餐</div>
+
+            <h2 class="heroTitle">每天早上，<br/>用一份好吃的早餐把狀態拉滿。</h2>
+
+            <p class="heroLead">
+              我們專注做「簡單但不隨便」的早餐：醬料自調、蛋餅現煎、飲料現泡。
+              想吃得飽、吃得舒服，就從晨光開始。
+            </p>
+
+            <div class="heroActions">
+              <a class="btn primary" href="#menu">🍳 看招牌菜單</a>
+              <a class="btn" href="#contact">⏰ 今日營業資訊</a>
+              <a class="btn" href="https://line.me/R/ti/p/%40yourlineid" target="_blank" rel="noopener">💬 LINE 預訂</a>
+            </div>
+
+            <div class="heroMeta">
+              <div class="mini">
+                <b>營業時間</b>
+                <span>週一～週六 06:00–11:30</span>
+              </div>
+              <div class="mini">
+                <b>地址</b>
+                <span>台南市安南區公學路 699 號</span>
+              </div>
+              <div class="mini">
+                <b>推薦</b>
+                <span>起司蛋餅・薯餅蛋吐司・紅茶鮮奶</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card heroPhoto" role="img" aria-label="招牌早餐形象照 images/hero.jpg）">
+            <div class="overlay">
+              <div class="quote">
+                <b style="color: var(--brand);">今日小提醒</b><br/>
+                早上尖峰 07:10–08:30 建議先用 LINE 預訂，取餐更快。
+              </div>
+              <div class="quote" style="border-color: rgba(124,247,212,.22);">
+                <b style="color: var(--brand2);">外送/點餐</b><br/>
+                UberEats / foodpanda。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENU -->
+    <section id="menu">
+      <div class="container">
+        <div class="sectionHead">
+          <div>
+            <h2>招牌菜單</h2>
+          </div>
+          <a class="btn" href="#contact">📌 想先訂？往下看聯絡</a>
+        </div>
+
+        <div class="grid3">
+          <div class="card item">
+            <div class="itemTop">
+              <div>
+                <h3>起司蛋餅</h3>
+                <p class="desc">蛋香＋濃郁起司，外酥內嫩。可加辣/加醬。</p>
+              </div>
+              <div class="price">$45</div>
+            </div>
+            <div class="tagRow">
+              <span class="tag hot">人氣</span>
+              <span class="tag">現煎</span>
+              <span class="tag">加辣OK</span>
+            </div>
+          </div>
+
+          <div class="card item">
+            <div class="itemTop">
+              <div>
+                <h3>薯餅蛋吐司</h3>
+                <p class="desc">厚實薯餅＋滑嫩蛋，早上吃這個超有飽足感。</p>
+              </div>
+              <div class="price">$55</div>
+            </div>
+            <div class="tagRow">
+              <span class="tag hot">招牌</span>
+              <span class="tag">加起司 +10</span>
+              <span class="tag">可做全麥</span>
+            </div>
+          </div>
+
+          <div class="card item">
+            <div class="itemTop">
+              <div>
+                <h3>招牌豬排漢堡</h3>
+                <p class="desc">厚切豬排現炸/現煎搭配自調醬。</p>
+              </div>
+              <div class="price">$75</div>
+            </div>
+            <div class="tagRow">
+              <span class="tag new">推薦</span>
+              <span class="tag">加蛋 +10</span>
+              <span class="tag">少醬可</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="grid2">
+          <div class="card panel">
+            <h3 style="margin:0 0 10px; font-size:15px;">飲料</h3>
+            <div class="list">
+              <div class="row"><div><b>紅茶</b><br/><span>大杯/少冰/微糖可</span></div><span>$25</span></div>
+              <div class="row"><div><b>奶茶</b><br/><span>香醇不死甜</span></div><span>$35</span></div>
+              <div class="row"><div><b>紅茶鮮奶</b><br/><span>使用豬鮮奶</span></div><span>$55</span></div>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <h3 style="margin:0 0 10px; font-size:15px;">加點</h3>
+            <div class="list">
+              <div class="row"><div><b>荷包蛋</b><br/><span>半熟/全熟可</span></div><span>$10</span></div>
+              <div class="row"><div><b>起司片</b><br/><span>融化更香</span></div><span>$10</span></div>
+              <div class="row"><div><b>薯餅</b><br/><span>外酥內鬆</span></div><span>$20</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="sectionHead">
+          <div>
+            <h2>關於我們</h2>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card panel">
+            <h3 style="margin:0 0 10px; font-size:15px;">我們想做的早餐</h3>
+            <p class="desc">
+              不是超浮誇，而是每天都吃得下、吃得開心的那種。
+              我們堅持現點現做、動線簡潔、出餐速度穩定；醬料與調味走「香但不膩」的方向，
+              希望你吃完不會負擔，還會想再回來。
+            </p>
+            <div class="tagRow" style="margin-top:12px;">
+              <span class="tag">現點現做</span>
+              <span class="tag">乾淨明亮</span>
+              <span class="tag">可先預訂</span>
+            </div>
+          </div>
+
+          <div class="card panel" style="background: var(--card2);">
+            <h3 style="margin:0 0 10px; font-size:15px;">常見問題</h3>
+            <div class="list">
+              <div class="row">
+                <div><b>可以先打電話/LINE 訂嗎？</b><br/><span>可以，建議尖峰時段先訂。</span></div>
+              </div>
+              <div class="row">
+                <div><b>有提供素食或不加醬嗎？</b><br/><span>可客製</span></div>
+              </div>
+              <div class="row">
+                <div><b>是否有內用？</b><br/><span>有</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="container">
+        <div class="sectionHead">
+          <div>
+            <h2>店內照片</h2>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div class="card galleryCap galleryBig" role="img" aria-label="照片1">
+            <div class="cap">
+              現煎區 & 出餐動線
+              <small>images/herooo.jpg</small>
+            </div>
+          </div>
+          <div class="gallerySide">
+            <div class="card galleryCap gallerySmall1" role="img" aria-label="照片2">
+              <div class="cap">招牌蛋餅 <small>images/gallery-2.jpg</small></div>
+            </div>
+            <div class="card galleryCap gallerySmall2" role="img" aria-label="照片3">
+              <div class="cap">店內環境 <small>images/gallery-3.jpg</small></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="sectionHead">
+          <div>
+            <h2>營業資訊 / 聯絡我們</h2>
+          </div>
+        </div>
+
+        <div class="contactGrid">
+          <div class="card panel">
+            <h3 style="margin:0 0 10px; font-size:15px;">店家資訊</h3>
+            <div class="list">
+              <div class="row">
+                <div>
+                  <b>營業時間</b><br/>
+                  <span>週一～週六 06:00–11:30（週日公休）</span>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <b>電話</b><br/>
+                  <span><a href="tel:+886900000000">08000900000</a></span>
+                </div>
+                <span>📞</span>
+              </div>
+              <div class="row">
+                <div>
+                  <b>地址</b><br/>
+                  <span><a href="https://maps.google.com/?q=台南市安南區公學路699號" target="_blank" rel="noopener">台南市○○區○○路 123 號</a></span>
+                </div>
+                <span>📍</span>
+              </div>
+              <div class="row">
+                <div>
+                  <b>LINE 預訂</b><br/>
+                  <span><a href="https://line.me/R/ti/p/%40yourlineid" target="_blank" rel="noopener">@yourlineid</a></span>
+                </div>
+                <span>💬</span>
+              </div>
+              <div class="row">
+                <div>
+                  <b>Instagram</b><br/>
+                  <span><a href="https://instagram.com/youraccount" target="_blank" rel="noopener">@youraccount</a></span>
+                </div>
+                <span>📷</span>
+              </div>
+            </div>
+
+            <div class="heroActions" style="margin-top: 14px;">
+              <a class="btn primary" href="https://maps.google.com/?q=晨光早餐店" target="_blank" rel="noopener">📍 立即導航</a>
+              <a class="btn" href="tel:+886900000000">📞 立即撥打</a>
+              <a class="btn" href="#menu">🍳 回到菜單</a>
+            </div>
+          </div>
+
+          <div class="card panel">
+            <h3 style="margin:0 0 10px; font-size:15px;">留言（可選）</h3>
+            <p class="desc">
+            </p>
+
+            <form id="msgForm">
+              <input type="text" name="name" placeholder="你的名字（可留空）" />
+              <input type="tel" name="phone" placeholder="電話（可留空）" />
+              <textarea name="message" placeholder="想問的問題 / 預訂內容（示例：起司蛋餅×2、紅茶×1，08:10 取）"></textarea>
+              <button class="btn primary" type="submit">送出（示例）</button>
+            </form>
+
+            <p id="formHint" class="desc" style="margin-top:10px; display:none;">
+              ✅ 已示範送出（未連接後端）。你要我幫你接真正可用的表單也可以。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <span>© <span id="year"></span> 晨光早餐店</span>
+          <span style="color: rgba(255,255,255,.45);">以上圖片僅供參考</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Mobile quick actions -->
+  <div class="mobileBar" aria-label="手機快捷操作列">
+    <div class="wrap">
+      <a class="btn" href="tel:+886900000000">📞 撥打</a>
+      <a class="btn primary" href="https://maps.google.com/?q=晨光早餐店" target="_blank" rel="noopener">📍 導航</a>
+      <a class="btn" href="https://line.me/R/ti/p/%40yourlineid" target="_blank" rel="noopener">💬 LINE</a>
+    </div>
+  </div>
+
+  <script>
+    // 年份自動更新
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 表單示例（不送出）
+    document.getElementById("msgForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("formHint").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
